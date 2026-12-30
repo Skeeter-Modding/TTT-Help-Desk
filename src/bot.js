@@ -6,13 +6,11 @@ const {
   ActionRowBuilder,
   StringSelectMenuBuilder,
 } = require('discord.js');
-const { Client, GatewayIntentBits, ChannelType, PermissionFlagsBits } = require('discord.js');
 const dotenv = require('dotenv');
 
 dotenv.config();
 
 const requiredEnv = ['DISCORD_TOKEN', 'GUILD_ID', 'STAFF_ROLE_ID', 'PANEL_CHANNEL_ID'];
-const requiredEnv = ['DISCORD_TOKEN', 'GUILD_ID', 'STAFF_ROLE_ID'];
 const missingEnv = requiredEnv.filter((key) => !process.env[key]);
 
 if (missingEnv.length > 0) {
@@ -139,6 +137,7 @@ client.on('interactionCreate', async (interaction) => {
     const selectedValue = interaction.values[0];
     const selectedRoute = ticketRouting.find((route) => route.value === selectedValue);
     const staffRoleId = selectedRoute?.staffRoleId || process.env.STAFF_ROLE_ID;
+  }
 });
 
 client.on('interactionCreate', async (interaction) => {
